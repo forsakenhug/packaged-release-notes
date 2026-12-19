@@ -18,3 +18,13 @@ Exit codes: **0** contract satisfied, **1** issues in the notes, **2** bad argum
 The official `gen-changelog-0.1.14.crate` reproduced [issue #341](https://github.com/jerus-org/gen-changelog/issues/341). With `--require 0.1.13 --require 0.1.14`, the packaged notes fail: both headings are missing, and 0.1.10 is duplicated and links to a self-comparison. A disposable archive with current notes passes. This check does not change the generator, release hook, or package.
 
 Run the tests with `python -m unittest -v`.
+
+## Before packaging: tagged-release candidate
+
+For projects with plain Markdown release headers, check source notes separately:
+
+~~~sh
+python check_release_candidate.py vscode/package.json vscode/CHANGELOG.md --mode tag
+~~~
+
+The first level-two heading must be `## Unreleased` and empty (comments are ignored). The next must be `## X.Y.Z - YYYY-MM-DD`, match the manifest, and have actual notes. LF and CRLF both work. For manual builds pass `--mode manual` to skip the release-only check. This companion does not check the Git tag, build/publish anything, or replace the separate archive audit. It handles this heading convention, not arbitrary Markdown changelog layouts.
